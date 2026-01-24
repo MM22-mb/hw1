@@ -2,11 +2,45 @@
 DROP TABLE IF EXISTS studios;
 DROP TABLE IF EXISTS actors;
 DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS agents;
 DROP TABLE IF EXISTS roles;
 
+CREATE TABLE studios (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Name TEXT
+);
 
+CREATE TABLE actors (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT,
+    last_name TEXT,
+    agent_id INTEGER,
+    FOREIGN KEY (agent_id) REFERENCE agents(id)
+);
 
+CREATE TABLE movies(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT,
+    year_released INTEGER,
+    mpaa_rating TEXT,
+    studio_id INTEGER,
+    FOREIGN KEY (studio_id) REFERENCES studios(id)
+);
 
+CREATE TABLE agents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    first_name TEXT,
+    last_name TEXT,
+);
+
+CREATE TABLE roles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    character_name TEXT,
+    actor_id INTEGER,
+    FOREIGN KEY (actor_id) REFERENCES actors(id)
+    movie_id INTEGER,
+    FOREIGN KEY (movie_id) REFERENCES movies(id)
+);
 
 
 -- In this assignment, you'll be building the domain model, database 
