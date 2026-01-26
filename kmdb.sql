@@ -102,18 +102,19 @@ SET agent_id = 1
 WHERE id = 1;
 
 -- Prints a header for the movies output
+.print ""
 .print "Movies"
 .print "======"
 .print ""
 -- (a) Movies with their studio
 SELECT
-  m.title,
-  m.year_released,
-  m.mpaa_rating,
-  s.name
-FROM movies m
-JOIN studios s ON m.studio_id = s.id
-ORDER BY m.year_released;
+  movies.title,
+  movies.year_released,
+  movies.mpaa_rating,
+  studios.name
+FROM movies
+JOIN studios ON movies.studio_id = studios.id
+ORDER BY movies.year_released;
 
 -- Example output:
 -- Movies
@@ -130,13 +131,13 @@ ORDER BY m.year_released;
 .print ""
 
 SELECT
-  m.title,
-  a.first_name || ' ' || a.last_name,
-  r.character_name
-FROM roles r
-JOIN movies m ON r.movie_id = m.id
-JOIN actors a ON r.actor_id = a.id
-ORDER BY m.year_released, m.title, a.last_name, a.first_name;
+  movies.title,
+  actors.first_name || ' ' || actors.last_name,
+  roles.character_name
+FROM roles
+JOIN movies ON roles.movie_id = movies.id
+JOIN actors ON roles.actor_id = actors.id
+ORDER BY movies.year_released, movies.title, actors.last_name, actors.first_name;
 -- Example output:
 -- Top Cast
 -- ========
@@ -164,10 +165,20 @@ ORDER BY m.year_released, m.title, a.last_name, a.first_name;
 
 -- (c) Actors represented by the agent (id = 1)
 SELECT
-  a.first_name || ' ' || a.last_name
-FROM actors a
-WHERE a.agent_id = 1
-ORDER BY a.last_name, a.first_name;
+  actors.first_name || ' ' || actors.last_name
+FROM actors
+WHERE actors.agent_id = 1
+ORDER BY actors.last_name, actors.first_name;
+
+
+
+
+
+
+
+
+
+
 
 
 --ASSIGNMENT INFO BELOW:
