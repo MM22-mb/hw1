@@ -154,9 +154,21 @@ ORDER BY m.year_released, m.title, a.last_name, a.first_name;
 -- The Dark Knight Rises  Tom Hardy             Bane
 -- The Dark Knight Rises  Joseph Gordon-Levitt  John Blake
 -- The Dark Knight Rises  Anne Hathaway         Selina Kyle
+
 -- Prints a header for the agent's list of represented actors
+.print ""
+.print "Represented by agent"
+.print "===================="
+.print ""
+-- (c) Actors represented by the agent (id = 1)
+SELECT
+  a.first_name || ' ' || a.last_name
+FROM actors a
+WHERE a.agent_id = 1
+ORDER BY a.last_name, a.first_name;
 
 
+--ASSIGNMENT INFO BELOW:
 
 -- In this assignment, you'll be building the domain model, database 
 -- structure, and data for "KMDB" (the Kellogg Movie Database).
