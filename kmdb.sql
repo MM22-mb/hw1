@@ -1,10 +1,10 @@
 
 -- Drop existing tables, so you'll start fresh each time this script is run.
-DROP TABLE IF EXISTS studios;
+DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS actors;
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS agents;
-DROP TABLE IF EXISTS roles;
+DROP TABLE IF EXISTS studios;
 
 -- Create new tables, according to your domain model
 CREATE TABLE studios (
