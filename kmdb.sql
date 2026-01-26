@@ -107,7 +107,25 @@ INSERT INTO roles (movie_id, actor_id, character_name) VALUES
 UPDATE actors
 SET agent_id = 1
 WHERE id = 1;
-
+-- Prints a header for the movies output
+.print "Movies"
+.print "======"
+.print ""
+-- (a) Movies with their studio
+SELECT
+  m.title,
+  m.year_released,
+  m.mpaa_rating,
+  s.name
+FROM movies m
+JOIN studios s ON m.studio_id = s.id
+ORDER BY m.year_released;
+-- Example output:
+-- Movies
+-- ======
+-- Batman Begins          2005           PG-13  Warner Bros.
+-- The Dark Knight        2008           PG-13  Warner Bros.
+-- The Dark Knight Rises  2012           PG-13  Warner Bros.
 
 
 -- Example output:
