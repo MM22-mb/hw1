@@ -14,8 +14,7 @@ CREATE TABLE studios (
 
 CREATE TABLE agents (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    first_name TEXT,
-    last_name TEXT
+    name TEXT
 );
 
 CREATE TABLE movies(
@@ -101,6 +100,7 @@ INSERT INTO roles (movie_id, actor_id, character_name) VALUES
 UPDATE actors
 SET agent_id = 1
 WHERE id = 1;
+
 -- Prints a header for the movies output
 .print "Movies"
 .print "======"
@@ -114,6 +114,7 @@ SELECT
 FROM movies m
 JOIN studios s ON m.studio_id = s.id
 ORDER BY m.year_released;
+
 -- Example output:
 -- Movies
 -- ======
@@ -122,6 +123,12 @@ ORDER BY m.year_released;
 -- The Dark Knight Rises  2012           PG-13  Warner Bros.
 
 -- (b) Cast for each movie
+-- Prints a header for the cast output
+.print ""
+.print "Top Cast"
+.print "========"
+.print ""
+
 SELECT
   m.title,
   a.first_name || ' ' || a.last_name,
@@ -154,6 +161,7 @@ ORDER BY m.year_released, m.title, a.last_name, a.first_name;
 .print "Represented by agent"
 .print "===================="
 .print ""
+
 -- (c) Actors represented by the agent (id = 1)
 SELECT
   a.first_name || ' ' || a.last_name
