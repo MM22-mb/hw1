@@ -1,10 +1,12 @@
 
+-- Drop existing tables, so you'll start fresh each time this script is run.
 DROP TABLE IF EXISTS studios;
 DROP TABLE IF EXISTS actors;
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS agents;
 DROP TABLE IF EXISTS roles;
 
+-- Create new tables, according to your domain model
 CREATE TABLE studios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     Name TEXT
@@ -41,6 +43,73 @@ CREATE TABLE roles (
     movie_id INTEGER,
     FOREIGN KEY (movie_id) REFERENCES movies(id)
 );
+
+-- Insert data into your database that reflects the sample data shown above
+-- Use hard-coded foreign key IDs when necessary
+-- Studios
+INSERT INTO studios (id, name) VALUES (1, 'Warner Bros.');
+
+-- Movies (Nolan Batman trilogy)
+INSERT INTO movies (id, title, year_released, mpaa_rating, studio_id) VALUES
+  (1, 'Batman Begins', 2005, 'PG-13', 1),
+  (2, 'The Dark Knight', 2008, 'PG-13', 1),
+  (3, 'The Dark Knight Rises', 2012, 'PG-13', 1);
+
+-- Movies (Nolan Batman trilogy)
+INSERT INTO movies (id, title, year_released, mpaa_rating, studio_id) VALUES
+  (1, 'Batman Begins', 2005, 'PG-13', 1),
+  (2, 'The Dark Knight', 2008, 'PG-13', 1),
+  (3, 'The Dark Knight Rises', 2012, 'PG-13', 1);
+
+-- Agents
+INSERT INTO agents (id, name) VALUES (1, 'KMDB Agency');
+
+-- Actors
+INSERT INTO actors (id, first_name, last_name, agent_id) VALUES
+  (1, 'Christian', 'Bale', NULL),
+  (2, 'Michael', 'Caine', NULL),
+  (3, 'Liam', 'Neeson', NULL),
+  (4, 'Katie', 'Holmes', NULL),
+  (5, 'Gary', 'Oldman', NULL),
+  (6, 'Heath', 'Ledger', NULL),
+  (7, 'Aaron', 'Eckhart', NULL),
+  (8, 'Maggie', 'Gyllenhaal', NULL),
+  (9, 'Tom', 'Hardy', NULL),
+  (10, 'Joseph', 'Gordon-Levitt', NULL),
+  (11, 'Anne', 'Hathaway', NULL);
+
+-- Roles (top billed cast per movie)
+-- Batman Begins
+INSERT INTO roles (movie_id, actor_id, character_name) VALUES
+  (1, 1, 'Bruce Wayne'),
+  (1, 2, 'Alfred'),
+  (1, 3, 'Ra''s Al Ghul'),
+  (1, 4, 'Rachel Dawes'),
+  (1, 5, 'Commissioner Gordon');
+
+-- The Dark Knight
+INSERT INTO roles (movie_id, actor_id, character_name) VALUES
+  (2, 1, 'Bruce Wayne'),
+  (2, 6, 'Joker'),
+  (2, 7, 'Harvey Dent'),
+  (2, 2, 'Alfred'),
+  (2, 8, 'Rachel Dawes');
+
+-- The Dark Knight Rises
+INSERT INTO roles (movie_id, actor_id, character_name) VALUES
+  (3, 1, 'Bruce Wayne'),
+  (3, 5, 'Commissioner Gordon'),
+  (3, 9, 'Bane'),
+  (3, 10, 'John Blake'),
+  (3, 11, 'Selina Kyle');
+
+
+
+
+-- Example output:
+-- Represented by agent
+-- ====================
+-- Christian Bale
 
 
 -- In this assignment, you'll be building the domain model, database 
@@ -131,76 +200,3 @@ CREATE TABLE roles (
 -- - When done, commit and sync a final time, before submitting the GitHub
 --   URL for the finished "hw1" repository as the "Website URL" for the 
 --   Homework 1 assignment in Canvas
-
--- Successful sample output is as shown:
-
--- Turns column mode on but headers off
-.mode column
-.headers off
-
--- Drop existing tables, so you'll start fresh each time this script is run.
--- TODO!
-
--- Create new tables, according to your domain model
--- TODO!
-
--- Insert data into your database that reflects the sample data shown above
--- Use hard-coded foreign key IDs when necessary
--- TODO!
-
--- Prints a header for the movies output
-.print "Movies"
-.print "======"
-.print ""
-
--- ***TODO!***
--- The SQL statement for the movies output goes here.
-
--- Example output:
--- Movies
--- ======
--- Batman Begins          2005           PG-13  Warner Bros.
--- The Dark Knight        2008           PG-13  Warner Bros.
--- The Dark Knight Rises  2012           PG-13  Warner Bros.
-
--- Prints a header for the cast output
-.print ""
-.print "Top Cast"
-.print "========"
-.print ""
-
--- ***TODO!***
--- The SQL statement for the cast output goes here.
-
--- Example output:
--- Top Cast
--- ========
--- Batman Begins          Christian Bale        Bruce Wayne
--- Batman Begins          Michael Caine         Alfred
--- Batman Begins          Liam Neeson           Ra's Al Ghul
--- Batman Begins          Katie Holmes          Rachel Dawes
--- Batman Begins          Gary Oldman           Commissioner Gordon
--- The Dark Knight        Christian Bale        Bruce Wayne
--- The Dark Knight        Heath Ledger          Joker
--- The Dark Knight        Aaron Eckhart         Harvey Dent
--- The Dark Knight        Michael Caine         Alfred
--- The Dark Knight        Maggie Gyllenhaal     Rachel Dawes
--- The Dark Knight Rises  Christian Bale        Bruce Wayne
--- The Dark Knight Rises  Gary Oldman           Commissioner Gordon
--- The Dark Knight Rises  Tom Hardy             Bane
--- The Dark Knight Rises  Joseph Gordon-Levitt  John Blake
--- The Dark Knight Rises  Anne Hathaway         Selina Kyle
-
--- Prints a header for the agent's list of represented actors
-.print ""
-.print "Represented by agent"
-.print "===================="
-.print ""
-
--- ***TODO!***
--- The SQL statement for the represented actor(s) output goes here.
-
--- Example output:
--- Represented by agent
--- ====================
--- Christian Bale
