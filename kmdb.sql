@@ -103,6 +103,10 @@ INSERT INTO roles (movie_id, actor_id, character_name) VALUES
   (3, 10, 'John Blake'),
   (3, 11, 'Selina Kyle');
 
+ -- Assign an agent as the representative of a single actor.
+UPDATE actors
+SET agent_id = 1
+WHERE id = 1;
 
 
 
