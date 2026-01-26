@@ -9,15 +9,13 @@ DROP TABLE IF EXISTS studios;
 -- Create new tables, according to your domain model
 CREATE TABLE studios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    Name TEXT
+    name TEXT
 );
 
-CREATE TABLE actors (
+CREATE TABLE agents (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     first_name TEXT,
-    last_name TEXT,
-    agent_id INTEGER,
-    FOREIGN KEY (agent_id) REFERENCE agents(id)
+    last_name TEXT
 );
 
 CREATE TABLE movies(
@@ -29,18 +27,20 @@ CREATE TABLE movies(
     FOREIGN KEY (studio_id) REFERENCES studios(id)
 );
 
-CREATE TABLE agents (
+CREATE TABLE actors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     first_name TEXT,
     last_name TEXT,
+    agent_id INTEGER,
+    FOREIGN KEY (agent_id) REFERENCES agents(id)
 );
 
 CREATE TABLE roles (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     character_name TEXT,
     actor_id INTEGER,
-    FOREIGN KEY (actor_id) REFERENCES actors(id)
     movie_id INTEGER,
+    FOREIGN KEY (actor_id) REFERENCES actors(id),
     FOREIGN KEY (movie_id) REFERENCES movies(id)
 );
 
@@ -48,12 +48,6 @@ CREATE TABLE roles (
 -- Use hard-coded foreign key IDs when necessary
 -- Studios
 INSERT INTO studios (id, name) VALUES (1, 'Warner Bros.');
-
--- Movies (Nolan Batman trilogy)
-INSERT INTO movies (id, title, year_released, mpaa_rating, studio_id) VALUES
-  (1, 'Batman Begins', 2005, 'PG-13', 1),
-  (2, 'The Dark Knight', 2008, 'PG-13', 1),
-  (3, 'The Dark Knight Rises', 2012, 'PG-13', 1);
 
 -- Movies (Nolan Batman trilogy)
 INSERT INTO movies (id, title, year_released, mpaa_rating, studio_id) VALUES
